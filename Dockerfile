@@ -1,5 +1,5 @@
 ### base image
-FROM registry.access.redhat.com/ubi9/nodejs-24-minimal@sha256:e76548c58c4a29907cef1e01cb6a4cab426eb071ffe28ac1f25dd58d14a89569 AS base
+FROM registry.access.redhat.com/ubi9/nodejs-24-minimal@sha256:3eec700861f339af1ba0b5c9101c2e16a46b16a9dc6891d692a48c53d6da65b1 AS base
 
 USER root
 ENV CI=1
@@ -18,7 +18,7 @@ FROM base AS test
 RUN npm run lint && npm test -- --coverage --ci --watchAll=false
 
 ### prod image
-FROM registry.access.redhat.com/ubi9/nginx-124@sha256:d85198402134830d301ac16643a95691a8cc0e40b5f79e388a84737e80c02bba AS prod
+FROM registry.access.redhat.com/ubi9/nginx-124@sha256:eee907d1f9b03f6c90f43fdf6279c088408bce57d775e551922dfb0d3dc019ac AS prod
 
 # Copy nginx configuration and entrypoint
 COPY deployment/nginx.conf /etc/nginx/nginx.conf
